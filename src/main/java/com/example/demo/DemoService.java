@@ -10,8 +10,11 @@ import java.util.Optional;
 @Service
 public class DemoService {
 
-    @Autowired
-    private DemoRepository demoRepository;
+    private final DemoRepository demoRepository;
+
+    public DemoService(DemoRepository demoRepository) {
+        this.demoRepository = demoRepository;
+    }
 
     public List<Demo> getAllDemos() {
         return demoRepository.findAll();
