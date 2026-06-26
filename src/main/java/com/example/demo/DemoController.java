@@ -15,8 +15,11 @@ import java.util.Optional;
 @Validated
 public class DemoController {
 
-    @Autowired
-    private DemoService demoService;
+    private final DemoService demoService;
+
+    public DemoController(DemoService demoService) {
+        this.demoService = demoService;
+    }
 
     @PostMapping
     public ResponseEntity<Demo> createDemo(@Valid @RequestBody Demo demo) {
